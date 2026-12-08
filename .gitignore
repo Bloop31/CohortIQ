@@ -1,5 +1,5 @@
 # Data (downloaded by src/data_loader.py — never commit)
-data/
+/data/
 
 # Python
 __pycache__/

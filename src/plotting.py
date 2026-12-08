@@ -29,19 +29,10 @@ from src import config  # noqa: E402
 
 SEQ_CMAP = LinearSegmentedColormap.from_list("cohortiq_seq", config.SEQUENTIAL)
 
-# RFM segments are grouped into 4 "health families" so a treemap with 11 boxes
-# needs only 4 colours (never more than the palette can keep apart).
-SEGMENT_FAMILY: dict[str, str] = {
-    "Champions": "Best", "Loyal Customers": "Best",
-    "Potential Loyalists": "Growing", "New Customers": "Growing", "Promising": "Growing",
-    "Need Attention": "Slipping", "About to Sleep": "Slipping", "At Risk": "Slipping",
-    "Can't Lose Them": "Slipping",
-    "Hibernating": "Gone", "Lost": "Gone",
-}
-FAMILY_COLOR: dict[str, str] = {
-    "Best": config.PALETTE[0], "Growing": config.PALETTE[2],
-    "Slipping": config.PALETTE[1], "Gone": "#6b6a64",
-}
+# Segment -> health family -> colour lives in config.py so the (matplotlib-free)
+# web export uses exactly the same colours as these figures.
+SEGMENT_FAMILY = config.SEGMENT_FAMILY
+FAMILY_COLOR = config.FAMILY_COLOR
 
 
 def set_dark_theme() -> None:

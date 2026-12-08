@@ -5,7 +5,7 @@
     python run_all.py --only-notebooks # just re-execute the notebooks
 
 Steps: download -> clean -> RFM -> clustering -> CLV -> actions (each step also
-writes its figures) -> execute the 5 notebooks in place with nbconvert.
+writes its figures) -> export web/data/*.json -> execute the 5 notebooks in place.
 """
 from __future__ import annotations
 
@@ -63,6 +63,15 @@ def run_pipeline() -> None:
         logging.info("=== %s ===", name)
         step()
         logging.info("=== %s finished in %.0fs ===", name, time.time() - t0)
+    export_web_data()
+
+
+def export_web_data() -> None:
+    """Refresh web/data/*.json for the static (Vercel) dashboard from reports/outputs."""
+    import runpy
+
+    logging.info("=== exporting web/data/*.json for the static dashboard ===")
+    runpy.run_path(str(ROOT / "scripts" / "export_web_data.py"), run_name="__main__")
 
 
 def main() -> None:

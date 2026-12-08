@@ -110,6 +110,24 @@ GRID_COLOR = "#33332f"
 # background, large values are bright.
 SEQUENTIAL: list[str] = ["#1f2a3a", "#104281", "#1c5cab", "#3987e5", "#86b6ef", "#cde2fb"]
 
+# RFM segments are grouped into 4 "health families" so a chart with 11 segments
+# needs only 4 colours (never more than the palette can keep apart). Shared by
+# the matplotlib figures and the static web dashboard.
+SEGMENT_FAMILY: dict[str, str] = {
+    "Champions": "Best", "Loyal Customers": "Best",
+    "Potential Loyalists": "Growing", "New Customers": "Growing", "Promising": "Growing",
+    "Need Attention": "Slipping", "About to Sleep": "Slipping", "At Risk": "Slipping",
+    "Can't Lose Them": "Slipping",
+    "Hibernating": "Gone", "Lost": "Gone",
+}
+FAMILY_COLOR: dict[str, str] = {
+    "Best": PALETTE[0], "Growing": PALETTE[2], "Slipping": PALETTE[1], "Gone": "#6b6a64",
+}
+
+# Static web dashboard (deployed on Vercel)
+WEB_DIR: Path = ROOT_DIR / "web"
+WEB_DATA_DIR: Path = WEB_DIR / "data"
+
 
 def ensure_dirs() -> None:
     """Create every output directory the pipeline writes to (idempotent)."""
