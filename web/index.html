@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CohortIQ — Customer Segmentation &amp; 12-Month CLV Dashboard</title>
+  <meta name="description" content="Customer segmentation and 12-month customer lifetime value prediction with RFM, K-Means and BG/NBD + Gamma-Gamma on the UCI Online Retail II dataset.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CohortIQ — Customer Segmentation & 12-Month CLV">
+  <meta property="og:description" content="RFM segments, K-Means clusters and BG/NBD + Gamma-Gamma CLV for 5,852 customers of a UK online gift retailer — with one concrete marketing action per segment.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CohortIQ — Customer Segmentation & 12-Month CLV">
+  <meta name="twitter:description" content="RFM, K-Means and BG/NBD CLV on UCI Online Retail II, with one marketing action per segment.">
+  <meta name="theme-color" content="#1a1a19">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1a19'/%3E%3Crect x='6' y='17' width='5' height='9' rx='1.5' fill='%23d95926'/%3E%3Crect x='13.5' y='11' width='5' height='15' rx='1.5' fill='%23199e70'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1.5' fill='%233987e5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>CohortIQ</h1>
+      <p class="tagline">Customer segmentation &amp; 12-month CLV prediction with RFM, K-Means and BG/NBD on UCI Online Retail II
+        <span id="date-range" class="muted"></span></p>
+      <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+        <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">Overview</button>
+        <button role="tab" id="tab-rfm" aria-controls="panel-rfm" aria-selected="false" data-tab="rfm">RFM Segments</button>
+        <button role="tab" id="tab-clusters" aria-controls="panel-clusters" aria-selected="false" data-tab="clusters">Clusters</button>
+        <button role="tab" id="tab-clv" aria-controls="panel-clv" aria-selected="false" data-tab="clv">CLV</button>
+        <button role="tab" id="tab-lookup" aria-controls="panel-lookup" aria-selected="false" data-tab="lookup">Customer Lookup</button>
+        <button role="tab" id="tab-actions" aria-controls="panel-actions" aria-selected="false" data-tab="actions">Action Plan</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="status" class="status" role="status" aria-live="polite">Loading dashboard data…</div>
+
+    <!-- Overview -->
+    <section id="panel-overview" class="panel" role="tabpanel" aria-labelledby="tab-overview">
+      <div id="kpis" class="kpis"></div>
+      <div class="grid two">
+        <figure class="card"><figcaption id="cap-monthly">Monthly revenue</figcaption><div id="chart-monthly" class="chart"></div></figure>
+        <figure class="card"><figcaption id="cap-pareto">Revenue concentration</figcaption><div id="chart-pareto" class="chart"></div></figure>
+      </div>
+      <div class="grid two">
+        <figure class="card"><figcaption id="cap-countries">Top 10 countries by revenue</figcaption><div id="chart-countries" class="chart"></div></figure>
+        <div class="card"><h2 class="card-title">Cleaning funnel</h2><div class="table-wrap" id="table-funnel"></div></div>
+      </div>
+    </section>
+
+    <!-- RFM -->
+    <section id="panel-rfm" class="panel" role="tabpanel" aria-labelledby="tab-rfm" hidden>
+      <h2 id="rfm-headline" class="section-title"></h2>
+      <div class="grid two">
+        <figure class="card"><figcaption>Share of customers vs share of revenue</figcaption><div id="chart-rfm-bars" class="chart tall"></div></figure>
+        <figure class="card"><figcaption>Segment size (colour = health family)</figcaption><div id="chart-rfm-treemap" class="chart tall"></div></figure>
+      </div>
+      <div class="grid two-wide">
+        <div class="card"><h2 class="card-title">Segment rules: R score × FM score</h2>
+          <p class="note">FM = (F + M) / 2, rounded half up. Up = bought recently, right = more valuable.</p>
+          <div class="table-wrap" id="rule-grid"></div></div>
+        <div class="card"><h2 class="card-title">Segment summary</h2><div class="table-wrap" id="table-rfm"></div></div>
+      </div>
+    </section>
+
+    <!-- Clusters -->
+    <section id="panel-clusters" class="panel" role="tabpanel" aria-labelledby="tab-clusters" hidden>
+      <h2 id="clusters-headline" class="section-title"></h2>
+      <div class="grid two">
+        <figure class="card"><figcaption>Inertia (elbow method)</figcaption><div id="chart-elbow" class="chart"></div></figure>
+        <figure class="card"><figcaption>Silhouette score (higher = better separated)</figcaption><div id="chart-silhouette" class="chart"></div></figure>
+      </div>
+      <div class="grid two-wide">
+        <figure class="card"><figcaption>Share of customers vs share of revenue by cluster</figcaption><div id="chart-cluster-bars" class="chart"></div></figure>
+        <div class="card"><h2 class="card-title">Cluster profiles</h2><div class="table-wrap" id="table-clusters"></div></div>
+      </div>
+    </section>
+
+    <!-- CLV -->
+    <section id="panel-clv" class="panel" role="tabpanel" aria-labelledby="tab-clv" hidden>
+      <h2 id="clv-headline" class="section-title"></h2>
+      <div class="grid two">
+        <figure class="card"><figcaption id="cap-validation">Holdout validation</figcaption><div id="chart-validation" class="chart"></div></figure>
+        <div class="card"><h2 class="card-title">Holdout metrics (BG/NBD vs naive baseline)</h2><div class="table-wrap" id="table-clv-metrics"></div>
+          <p class="note">Naive baseline: every customer keeps buying at their calibration-period rate (no churn).</p></div>
+      </div>
+      <figure class="card"><figcaption id="cap-deciles">Share of predicted 12-month CLV by decile</figcaption><div id="chart-deciles" class="chart"></div></figure>
+    </section>
+
+    <!-- Lookup -->
+    <section id="panel-lookup" class="panel" role="tabpanel" aria-labelledby="tab-lookup" hidden>
+      <div class="card">
+        <form id="lookup-form" class="lookup-form" autocomplete="off">
+          <label for="lookup-input">CustomerID</label>
+          <input id="lookup-input" name="customer" type="text" inputmode="numeric" placeholder="e.g. 12347" aria-describedby="lookup-hint">
+          <button type="submit">Look up</button>
+        </form>
+        <p id="lookup-hint" class="note">Try <button type="button" class="link" data-example="top">the highest-CLV customer</button>,
+          <button type="button" class="link" data-example="priority">a priority-retention customer</button> or
+          <button type="button" class="link" data-example="12347">12347</button>.</p>
+      </div>
+      <div id="lookup-result" aria-live="polite"></div>
+    </section>
+
+    <!-- Actions -->
+    <section id="panel-actions" class="panel" role="tabpanel" aria-labelledby="tab-actions" hidden>
+      <div class="card"><h2 class="card-title">One action per segment</h2><div class="table-wrap" id="table-plan"></div></div>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="priority-title">Priority retention list</h2>
+          <button type="button" id="download-priority" class="btn">Download CSV</button>
+        </div>
+        <p class="note">Repeat customers in the top 40% by <em>CLV if retained</em> (CLV ÷ P(alive)) whose P(alive) &lt; 50%.
+          Click a column header to sort.</p>
+        <div class="table-wrap" id="table-priority"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Data: <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" rel="noopener">UCI Online Retail II</a> (CC BY 4.0)</span>
+      <span>Code: <a href="https://github.com/Bloop31/CohortIQ" rel="noopener">github.com/Bloop31/CohortIQ</a></span>
+    </div>
+  </footer>
+</body>
+</html>
