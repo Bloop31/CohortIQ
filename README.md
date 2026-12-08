@@ -1,8 +1,10 @@
 # CohortIQ
 
+**Live demo:** <VERCEL_URL_PLACEHOLDER>
+
 **Customer segmentation & 12-month CLV prediction with RFM, K-Means and BG/NBD on UCI Online Retail II.**
 
-![Python](https://img.shields.io/badge/python-3.11-blue) ![pymc-marketing](https://img.shields.io/badge/CLV-pymc--marketing%200.19-orange) ![Streamlit](https://img.shields.io/badge/app-Streamlit-red) ![tests](https://img.shields.io/badge/tests-20%20passing-brightgreen)
+![Python](https://img.shields.io/badge/python-3.11-blue) ![pymc-marketing](https://img.shields.io/badge/CLV-pymc--marketing%200.19-orange) ![Dashboard](https://img.shields.io/badge/dashboard-static%20site%20%2B%20Streamlit-blue) ![tests](https://img.shields.io/badge/tests-20%20passing-brightgreen)
 
 ## 1. Business problem
 
@@ -163,7 +165,27 @@ CustomerID, R/F/M, RFM scores, segment, cluster, BG/NBD inputs, expected purchas
 (90/365 days), P(alive), expected spend, 12-month CLV and decile, outlier flag, cancellation
 rate, priority flag and recommended action.
 
-## 7. Key figures
+## 7. Dashboard
+
+Two front-ends read the same precomputed outputs:
+
+* **Static web dashboard** (`web/`, deployed on Vercel): plain HTML/CSS/JS + Plotly.js, no
+  server. Its data is exported from `reports/outputs/` to `web/data/*.json` by
+  `scripts/export_web_data.py`.
+* **Streamlit app** (`app/streamlit_app.py`) for local exploration.
+
+Six tabs: **Overview** (KPIs, monthly revenue, Pareto, top countries, cleaning funnel) ·
+**RFM Segments** (sizes, revenue share, treemap, rule grid) · **Clusters** (elbow +
+silhouette, profiles) · **CLV** (holdout validation, metrics vs baseline, deciles) ·
+**Customer Lookup** (any CustomerID → segment, cluster, R/F/M, P(alive), 12-month CLV,
+decile and recommended action) · **Action Plan** (one action + KPI per segment, sortable
+priority-retention list with CSV download).
+
+| Overview | CLV | Customer lookup |
+|---|---|---|
+| ![Dashboard overview](reports/figures/dashboard_overview.png) | ![Dashboard CLV tab](reports/figures/dashboard_clv.png) | ![Dashboard customer lookup](reports/figures/dashboard_lookup.png) |
+
+## 8. Key figures
 
 All figures (21, dark theme, 160 dpi) are in [`reports/figures/`](reports/figures).
 
@@ -175,7 +197,7 @@ All figures (21, dark theme, 160 dpi) are in [`reports/figures/`](reports/figure
 | ![P(alive) matrix](reports/figures/15_p_alive_matrix.png) | ![CLV deciles](reports/figures/18_clv_deciles.png) |
 | ![Top decile sources](reports/figures/19_top_decile_sources.png) | ![Segment value map](reports/figures/20_segment_value_map.png) |
 
-## 8. Limitations & next steps
+## 9. Limitations & next steps
 
 **Limitations**
 * Only **identified customers**: 22.8% of rows had no CustomerID (guest checkouts).
@@ -197,7 +219,7 @@ All figures (21, dark theme, 160 dpi) are in [`reports/figures/`](reports/figure
 * Run each segment action as an A/B test with a held-out control group and measure uplift.
 * Schedule the pipeline weekly and push `customer_scores` to the CRM.
 
-## 9. How to run
+## 10. How to run
 
 ```bash
 # 1. clone and create an environment (Python 3.11)
@@ -214,9 +236,6 @@ make all                          # same thing, if you have make
 
 # 3. tests
 python -m pytest -q
-
-# 4. dashboard (reads precomputed outputs — starts instantly)
-streamlit run app/streamlit_app.py
 ```
 
 The data is downloaded automatically from
@@ -225,10 +244,43 @@ reach UCI, download that zip manually and place it at `data/raw/online_retail_ii
 
 `run_all.py` executes the notebooks with the standard `python3` kernel; jupyter_client
 launches it with the same interpreter that runs `run_all.py`, so the notebooks always use the
-virtual environment's packages. The precomputed outputs in `reports/outputs/` are committed, so the Streamlit app
-works straight after cloning.
+virtual environment's packages. The precomputed outputs in `reports/outputs/` are committed, so both
+dashboards work straight after cloning.
 
-## 10. Project structure
+### Run the dashboard locally
+
+```bash
+# Streamlit app (reads reports/outputs/ — starts instantly)
+streamlit run app/streamlit_app.py
+
+# or the static site exactly as deployed on Vercel
+python -m http.server 8000 --directory web      # then open http://localhost:8000
+```
+
+After re-running the pipeline, refresh the static site's data with
+`python scripts/export_web_data.py` (or `make web`). `run_all.py` already does this as
+its last pipeline step. `scripts/check_web.py` is an optional Playwright smoke test of the
+static site (every tab's charts, KPIs vs `headline_metrics.json`, lookup, CSV download,
+mobile layout); it needs `pip install playwright && python -m playwright install chromium`.
+
+### Deploy (Vercel)
+
+Vercel is serverless and cannot host a Streamlit server, so it serves the **static**
+dashboard in `web/` — plain files, no build step, no Python runtime, no serverless functions.
+
+1. On [vercel.com](https://vercel.com) → **Add New… → Project** → import **Bloop31/CohortIQ**.
+2. **Root Directory:** `web` (click *Edit* next to it). This is the important setting: with
+   the repo root, Vercel sees `requirements.txt` and tries a Python build
+   (`PYTHON_ENTRYPOINT_NOT_FOUND`).
+3. **Framework Preset:** `Other`.
+4. **Build and Output Settings:** Build Command → *Override* and leave it **empty**;
+   Output Directory → *Override*, `.`; Install Command → *Override*, leave it **empty**.
+5. **Deploy.** `web/vercel.json` adds clean URLs and caches `/data/*.json` for an hour.
+
+Every push to `main` redeploys automatically. To publish new results: re-run the pipeline,
+run `python scripts/export_web_data.py`, commit `web/data/`, push.
+
+## 11. Project structure
 
 ```
 CohortIQ/
@@ -249,9 +301,16 @@ CohortIQ/
 │   ├── actions.py                  # segment actions/KPIs, priority retention list
 │   ├── plotting.py                 # every figure, one dark theme
 │   └── pipeline.py                 # one function per phase (used by run_all.py)
-├── app/streamlit_app.py            # dashboard: Overview, RFM, Clusters, CLV, Lookup, Action Plan
+├── app/streamlit_app.py            # Streamlit dashboard (local): Overview, RFM, Clusters, CLV, Lookup, Action Plan
+├── web/                            # static dashboard deployed on Vercel (Root Directory = web)
+│   ├── index.html, app.js, style.css
+│   ├── vercel.json                 # clean URLs + cache headers, no functions
+│   └── data/*.json                 # exported from reports/outputs/ by scripts/export_web_data.py
+├── scripts/
+│   ├── export_web_data.py          # reports/outputs -> web/data/*.json (pandas + stdlib)
+│   └── check_web.py                # optional Playwright smoke test of web/
 ├── tests/                          # pytest: cleaning, RFM, CLV input prep (20 tests)
-├── reports/figures/                # 21 PNGs
+├── reports/figures/                # 21 analysis PNGs + 3 dashboard screenshots
 ├── reports/outputs/                # customer_scores.csv, action plan, metrics JSON, ...
 ├── run_all.py, Makefile            # end-to-end runner
 ├── requirements.txt                # pinned versions
