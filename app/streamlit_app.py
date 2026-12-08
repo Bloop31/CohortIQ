@@ -101,7 +101,7 @@ with tabs[0]:
         m = D["monthly"]
         fig = px.line(m, x="Month", y="Revenue", markers=True, title="Monthly revenue — autumn peak every year")
         fig.update_traces(line_color=PALETTE[0], line_width=2.5, hovertemplate="%{x|%b %Y}<br>£%{y:,.0f}")
-        fig.update_layout(**LAYOUT, yaxis_tickprefix="£", xaxis_title=None)
+        fig.update_layout(**LAYOUT, yaxis_tickprefix="£", yaxis_rangemode="tozero", xaxis_title=None)
         st.plotly_chart(fig, width="stretch")
     with right:
         s = np.sort(scores["Monetary"].to_numpy())[::-1]

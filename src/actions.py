@@ -41,7 +41,7 @@ SEGMENT_ACTIONS: dict[str, dict[str, str]] = {
         "kpi": "Click-to-purchase rate within 30 days",
     },
     "At Risk": {
-        "action": "Personalised win-back email with a 15% voucher before the Q4 peak; phone follow-up for the "
+        "action": "Personalised win-back email with a 15% voucher sent in August, before the autumn gift-buying peak; phone follow-up for the "
                   "highest-CLV ones.",
         "kpi": "60-day reactivation rate",
     },

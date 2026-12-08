@@ -95,8 +95,10 @@ def _gbp(x: float, _pos=None) -> str:
     """Format a number as compact pounds (£1.2M, £35k, £120)."""
     if abs(x) >= 1e6:
         return f"£{x / 1e6:.1f}M"
-    if abs(x) >= 1e3:
+    if abs(x) >= 1e4:
         return f"£{x / 1e3:.0f}k"
+    if abs(x) >= 1e3:
+        return f"£{x / 1e3:.1f}k".replace(".0k", "k")
     return f"£{x:.0f}"
 
 
@@ -254,17 +256,31 @@ def plot_segment_bars(summary: pd.DataFrame, name: str | None = "06_rfm_segments
 def plot_segment_treemap(summary: pd.DataFrame, name: str | None = "07_rfm_treemap") -> plt.Figure:
     """Treemap of segment sizes, coloured by health family (Best/Growing/Slipping/Gone)."""
     s = summary.sort_values("Customers", ascending=False)
-    small = s["Customers"] < 150  # boxes too small for a readable label
-    labels = ["" if sm else f"{seg}\n{n:,} cust.\n{rv:.1f}% rev."
-              for seg, n, rv, sm in zip(s.index.astype(str), s["Customers"], s["Pct_Revenue"], small)]
     colors = [FAMILY_COLOR[SEGMENT_FAMILY[str(seg)]] for seg in s.index]
     fig, ax = plt.subplots(figsize=(12, 6.5))
-    squarify.plot(sizes=s["Customers"], label=labels, color=colors, ax=ax, pad=True,
-                  text_kwargs={"color": "white", "fontsize": 9}, ec=config.BG_COLOR, linewidth=2)
+    # Compute the rectangles ourselves so small boxes can get a smaller, shorter label.
+    W, H = 100.0, 60.0
+    rects = squarify.padded_squarify(squarify.normalize_sizes(s["Customers"].tolist(), W, H), 0, 0, W, H)
+    tiny: list[str] = []
+    for r, color, (seg, row) in zip(rects, colors, s.iterrows()):
+        ax.add_patch(plt.Rectangle((r["x"], r["y"]), r["dx"], r["dy"], facecolor=color,
+                                   edgecolor=config.BG_COLOR, linewidth=2))
+        cx, cy, area = r["x"] + r["dx"] / 2, r["y"] + r["dy"] / 2, r["dx"] * r["dy"]
+        n = int(row["Customers"])
+        if area > 250:
+            txt, fs = f"{seg}\n{n:,} cust.\n{row['Pct_Revenue']:.1f}% rev.", 9
+        elif r["dx"] > 6:  # small box: name + count, wrapped, smaller font
+            txt, fs = f"{str(seg).replace(' ', chr(10))}\n({n})", 7
+        else:  # sliver too thin for any text -> footnote
+            tiny.append(f"{seg} ({n})")
+            continue
+        ax.text(cx, cy, txt, ha="center", va="center", color="white", fontsize=fs)
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
     ax.axis("off")
-    if small.any():
-        note = "Unlabelled small boxes: " + ", ".join(f"{seg} ({n})" for seg, n in s.loc[small, "Customers"].items())
-        ax.text(0, -0.03, note, transform=ax.transAxes, fontsize=9, color=config.TEXT_SECONDARY, va="top")
+    if tiny:
+        ax.text(0, -0.02, "Thinnest box (top right, unlabelled): " + ", ".join(tiny), transform=ax.transAxes,
+                fontsize=9, color=config.TEXT_SECONDARY, va="top")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=c, label=f) for f, c in FAMILY_COLOR.items()], loc="upper left",
               bbox_to_anchor=(1.0, 1.0), title="Family", title_fontsize=10)
@@ -431,9 +447,10 @@ def plot_clv_distribution(clv: pd.Series, name: str | None = "17_clv_distributio
     ax.hist(v, bins=bins, color=config.ACCENT, edgecolor=config.BG_COLOR, linewidth=0.5)
     ax.set_xscale("log")
     ax.xaxis.set_major_formatter(FuncFormatter(_gbp))
-    for val, lab, col in [(clv.median(), "median", config.ACCENT_2), (clv.mean(), "mean", config.ACCENT_3)]:
+    for val, lab, col, ha in [(clv.median(), "median", config.ACCENT_2, "right"),
+                              (clv.mean(), "mean", config.ACCENT_3, "left")]:
         ax.axvline(val, color=col, lw=1.5, ls="--")
-        ax.text(val, ax.get_ylim()[1] * 0.92, f" {lab} {_gbp(val)}", color=config.TEXT_COLOR, fontsize=9)
+        ax.text(val, ax.get_ylim()[1] * 0.92, f" {lab} {_gbp(val)} ", color=config.TEXT_COLOR, fontsize=9, ha=ha)
     ax.set_xlabel("Predicted 12-month CLV (log scale)")
     ax.set_ylabel("Customers")
     ax.set_title(f"CLV is heavily skewed: mean {_gbp(clv.mean())} vs median {_gbp(clv.median())}", loc="left", pad=22)
@@ -489,14 +506,18 @@ def plot_segment_value_map(plan: pd.DataFrame, name: str | None = "20_segment_va
     ax.scatter(plan["Avg_P_Alive"], plan["Avg_CLV_12m"], s=sizes, c=colors, alpha=0.8,
                edgecolors=config.BG_COLOR, linewidths=2)
     for _, r in plan.iterrows():
-        ax.annotate(r["Segment"], (r["Avg_P_Alive"], r["Avg_CLV_12m"]), xytext=(0, 12), textcoords="offset points",
-                    ha="center", fontsize=9)
+        if r["Avg_P_Alive"] > 0.995:  # one-time-buyer segments stacked at 100%: label to the right
+            ax.annotate(r["Segment"], (r["Avg_P_Alive"], r["Avg_CLV_12m"]), xytext=(10, 0),
+                        textcoords="offset points", ha="left", va="center", fontsize=9)
+        else:
+            ax.annotate(r["Segment"], (r["Avg_P_Alive"], r["Avg_CLV_12m"]), xytext=(-12, 0),
+                        textcoords="offset points", ha="right", va="center", fontsize=9)
     ax.set_yscale("log")
     ax.yaxis.set_major_formatter(FuncFormatter(_gbp))
     ax.yaxis.set_minor_formatter(FuncFormatter(_gbp))
     ax.tick_params(axis="y", which="minor", labelsize=8)
     ax.xaxis.set_major_formatter(PercentFormatter(1.0))
-    ax.set_xlim(plan["Avg_P_Alive"].min() - 0.08, 1.06)
+    ax.set_xlim(plan["Avg_P_Alive"].min() - 0.2, 1.12)
     ax.set_xlabel("Average P(alive)  (one-time buyers always score 100% in BG/NBD)")
     ax.set_ylabel("Average predicted 12-month CLV (log)")
     from matplotlib.patches import Patch
