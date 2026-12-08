@@ -1,0 +1,14 @@
+StockCode,description,n_rows,reason,is_non_product
+POST,POSTAGE,1983,service keyword in description,True
+M,Manual,1085,service keyword in description,True
+C2,CARRIAGE,254,service keyword in description,True
+D,Discount,170,service keyword in description,True
+ADJUST,Adjustment by john on 26/01/2010 16,61,service keyword in description,True
+BANK CHARGES,Bank Charges,37,service keyword in description,True
+PADS,PADS TO MATCH ALL CUSHIONS,19,service keyword in description,True
+DOT,DOTCOM POSTAGE,16,service keyword in description,True
+CRUK,CRUK Commission,16,service keyword in description,True
+TEST001,This is a test product.,15,service keyword in description,True
+ADJUST2,Adjustment by Peter on Jun 25 2010 ,3,service keyword in description,True
+SP1002,KID'S CHALKBOARD/EASEL,2,,False
+TEST002,This is a test product.,1,service keyword in description,True

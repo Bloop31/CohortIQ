@@ -1,0 +1,111 @@
+{
+  "holdout": {
+    "n_customers": 4914,
+    "actual_total": 7218.0,
+    "predicted_total": 7151.5259,
+    "pct_error_total": -0.9209,
+    "mae": 1.0193,
+    "rmse": 1.6507,
+    "baseline_mae": 1.0653,
+    "baseline_rmse": 1.8354
+  },
+  "calibration_end": "2011-06-09",
+  "observation_end": "2011-12-09",
+  "holdout_days": 183,
+  "bgnbd_params_full": {
+    "alpha": 65.98873919642575,
+    "phi_dropout": 0.044609787160910144,
+    "kappa_dropout": 2.5189776090481644,
+    "r": 0.6759514556272758,
+    "a": 0.11237105500273693,
+    "b": 2.4066065540454273
+  },
+  "bgnbd_params_calibration": {
+    "alpha": 68.1449822503859,
+    "phi_dropout": 0.04589247717759101,
+    "kappa_dropout": 3.544432065432154,
+    "r": 0.686532804193364,
+    "a": 0.1626627676703669,
+    "b": 3.381769297761787
+  },
+  "gamma_gamma_params": {
+    "p": 2.0992936591596374,
+    "q": 3.937803492385926,
+    "v": 535.1012156446526
+  },
+  "freq_monetary_pearson_r": 0.04792867680817843,
+  "n_fit_customers": 5822,
+  "n_gg_fit_customers": 4149,
+  "deciles": [
+    {
+      "CLV_Decile": 1,
+      "Customers": 586,
+      "Total_CLV": 64351.72,
+      "Mean_CLV": 109.82,
+      "Pct_CLV": 0.78
+    },
+    {
+      "CLV_Decile": 2,
+      "Customers": 585,
+      "Total_CLV": 98152.58,
+      "Mean_CLV": 167.78,
+      "Pct_CLV": 1.19
+    },
+    {
+      "CLV_Decile": 3,
+      "Customers": 585,
+      "Total_CLV": 132893.13,
+      "Mean_CLV": 227.17,
+      "Pct_CLV": 1.62
+    },
+    {
+      "CLV_Decile": 4,
+      "Customers": 585,
+      "Total_CLV": 191226.04,
+      "Mean_CLV": 326.88,
+      "Pct_CLV": 2.33
+    },
+    {
+      "CLV_Decile": 5,
+      "Customers": 585,
+      "Total_CLV": 272124.89,
+      "Mean_CLV": 465.17,
+      "Pct_CLV": 3.31
+    },
+    {
+      "CLV_Decile": 6,
+      "Customers": 585,
+      "Total_CLV": 374379.67,
+      "Mean_CLV": 639.97,
+      "Pct_CLV": 4.55
+    },
+    {
+      "CLV_Decile": 7,
+      "Customers": 585,
+      "Total_CLV": 511169.27,
+      "Mean_CLV": 873.79,
+      "Pct_CLV": 6.22
+    },
+    {
+      "CLV_Decile": 8,
+      "Customers": 585,
+      "Total_CLV": 721074.81,
+      "Mean_CLV": 1232.61,
+      "Pct_CLV": 8.77
+    },
+    {
+      "CLV_Decile": 9,
+      "Customers": 585,
+      "Total_CLV": 1126404.9,
+      "Mean_CLV": 1925.48,
+      "Pct_CLV": 13.7
+    },
+    {
+      "CLV_Decile": 10,
+      "Customers": 586,
+      "Total_CLV": 4728450.5,
+      "Mean_CLV": 8069.03,
+      "Pct_CLV": 57.52
+    }
+  ]
+}

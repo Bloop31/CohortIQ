@@ -1,0 +1,50 @@
+CustomerID,Segment,Cluster_Name,Monetary,Frequency,Recency,P_Alive,CLV_12m,CLV_if_Retained
+13902,Can't Lose Them,Lapsing Mid-Value,34023.26,5,633,0.03,313.83,12416.58
+15808,At Risk,VIP Champions,17180.25,21,307,0.01,63.18,6699.18
+12482,Can't Lose Them,VIP Champions,21941.72,27,577,0.02,157.38,6387.22
+18087,At Risk,VIP Champions,13908.72,16,291,0.29,1592.72,5468.57
+18073,Loyal Customers,Lapsing Mid-Value,3859.82,12,115,0.27,1351.93,4917.80
+16754,At Risk,VIP Champions,65500.07,29,373,0.00,4.32,4317.74
+14134,At Risk,Lapsing Mid-Value,11123.35,15,383,0.09,365.84,4285.69
+18260,Loyal Customers,VIP Champions,9947.26,23,173,0.49,2031.83,4119.67
+17230,At Risk,VIP Champions,9388.49,18,265,0.34,1301.44,3791.30
+13715,At Risk,VIP Champions,8153.04,17,282,0.05,166.66,3520.59
+16919,Loyal Customers,VIP Champions,4909.66,24,157,0.11,353.61,3089.93
+13206,At Risk,Lapsing Mid-Value,8308.19,13,401,0.03,96.78,3050.66
+18231,At Risk,VIP Champions,6848.27,28,193,0.15,453.48,2988.69
+17850,At Risk,VIP Champions,51208.87,155,373,0.00,2.85,2853.47
+13734,Can't Lose Them,Lapsing Mid-Value,6695.69,4,509,0.40,1078.55,2708.15
+15369,Can't Lose Them,Lapsing Mid-Value,6251.26,11,493,0.04,110.21,2456.62
+15413,Can't Lose Them,Lapsing Mid-Value,6798.72,5,692,0.00,11.96,2413.49
+14249,Can't Lose Them,Lapsing Mid-Value,5400.46,12,411,0.14,316.99,2273.79
+13044,At Risk,Lapsing Mid-Value,4848.05,11,292,0.38,803.47,2104.08
+14160,Can't Lose Them,Lapsing Mid-Value,8421.47,7,611,0.00,3.10,2071.19
+14025,Can't Lose Them,Lapsing Mid-Value,4057.90,8,465,0.00,9.86,2023.67
+15235,At Risk,Lapsing Mid-Value,2772.76,16,218,0.05,104.27,1972.71
+14648,Can't Lose Them,Lapsing Mid-Value,4463.39,15,417,0.01,18.65,1890.44
+15581,Loyal Customers,VIP Champions,4505.16,34,157,0.48,859.83,1797.57
+17307,At Risk,Lapsing Mid-Value,3999.89,11,396,0.04,64.73,1796.58
+15332,At Risk,Lapsing Mid-Value,4892.68,6,367,0.50,881.37,1768.99
+16858,At Risk,Lapsing Mid-Value,4292.59,10,369,0.18,311.87,1764.89
+13542,At Risk,Lapsing Mid-Value,3959.49,17,377,0.00,6.11,1720.80
+17406,At Risk,Lapsing Mid-Value,4186.95,13,334,0.24,406.69,1673.44
+13446,Can't Lose Them,Lapsing Mid-Value,3881.89,11,431,0.01,12.22,1644.48
+16125,At Risk,Lapsing Mid-Value,4292.35,14,368,0.02,40.64,1642.95
+13935,Can't Lose Them,Lapsing Mid-Value,6116.92,3,597,0.21,328.45,1572.24
+13963,At Risk,Lapsing Mid-Value,2860.57,17,309,0.00,6.79,1471.88
+15222,At Risk,Lapsing Mid-Value,3550.91,11,319,0.29,417.77,1432.82
+16351,At Risk,Lapsing Mid-Value,3330.03,13,333,0.12,169.41,1425.40
+16499,At Risk,Lapsing Mid-Value,2578.34,8,361,0.08,108.15,1420.61
+14091,Can't Lose Them,Lapsing Mid-Value,9530.08,2,655,0.45,626.04,1378.65
+14685,Can't Lose Them,Lapsing Mid-Value,4536.64,8,577,0.10,136.26,1368.50
+16010,At Risk,Lapsing Mid-Value,1694.86,11,246,0.08,107.76,1351.62
+15538,Can't Lose Them,Lapsing Mid-Value,3358.40,6,538,0.03,38.35,1346.45
+13031,At Risk,Lapsing Mid-Value,3292.84,5,408,0.25,325.55,1325.80
+12872,At Risk,Lapsing Mid-Value,3283.96,12,327,0.20,264.87,1325.29
+12967,At Risk,Lapsing Mid-Value,2938.52,3,359,0.30,375.26,1261.94
+17732,At Risk,Lapsing Mid-Value,2166.42,8,373,0.04,45.60,1242.95
+16467,Can't Lose Them,Lapsing Mid-Value,2869.16,7,509,0.08,92.62,1217.57
+12986,Can't Lose Them,Lapsing Mid-Value,2729.84,10,429,0.19,228.17,1173.26
+13554,At Risk,Lapsing Mid-Value,1629.35,7,381,0.03,29.60,1169.70
+17241,At Risk,Lapsing Mid-Value,2736.64,12,386,0.03,36.94,1159.86
+16065,At Risk,Lapsing Mid-Value,1992.13,8,366,0.07,79.37,1152.54

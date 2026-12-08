@@ -1,0 +1,7 @@
+step,rows,rows_removed,pct_removed_vs_previous,customers,pct_of_raw
+0. Raw (both sheets concatenated),1067371,0,0.0,5942,100.0
+1. Drop exact duplicate rows,1033036,34335,3.22,5942,96.78
+2. Drop rows with missing CustomerID,797885,235151,22.76,5942,74.75
+3. Remove cancellations (Invoice starts with 'C'),779495,18390,2.3,5881,73.03
+4. Remove non-product StockCodes,776639,2856,0.37,5853,72.76
+5. Remove Quantity <= 0 or Price <= 0,776579,60,0.01,5852,72.76

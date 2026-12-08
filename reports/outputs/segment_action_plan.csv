@@ -1,0 +1,12 @@
+Segment,Customers,Pct_Revenue,Avg_CLV_12m,Pct_CLV,Avg_P_Alive,Action,KPI
+Champions,1559,71.4,3739.0,70.9,0.981,VIP early access: preview the Christmas/seasonal range 6 weeks before launch with a named account contact — no discounts (they buy anyway; protect margin).,Revenue per customer next 90 days vs. last year (target: +10%)
+Loyal Customers,577,11.1,1343.0,9.4,0.937,Tiered loyalty points with double points on orders above £500 plus a monthly personalised 'buy again' email built from their past baskets.,Orders per customer per quarter
+New Customers,28,0.0,1055.0,0.4,1.0,"3-email welcome series over 14 days (brand story, best-sellers, free shipping on 2nd order).",% placing a 2nd order within 60 days
+Potential Loyalists,686,2.5,868.0,7.2,0.963,"Enrol in the loyalty programme and send a 10%-off code valid 30 days on their next order, with a bundle of products complementary to what they bought.",30-day next-order conversion rate
+Promising,68,0.1,798.0,0.7,1.0,Free shipping on the next order over £100 + recommendations based on their first basket.,2nd-purchase conversion within 45 days
+Need Attention,499,1.9,520.0,3.2,0.942,7-day limited-time 10% offer on their top two product categories (urgency + relevance).,Offer redemption rate within 7 days
+About to Sleep,94,0.1,497.0,0.6,1.0,"'New arrivals' re-engagement email with a £10 voucher on orders over £50, sent once.",Click-to-purchase rate within 30 days
+At Risk,841,8.5,426.0,4.4,0.706,"Personalised win-back email with a 15% voucher sent in August, before the autumn gift-buying peak; phone follow-up for the highest-CLV ones.",60-day reactivation rate
+Can't Lose Them,131,2.2,237.0,0.4,0.381,Account-manager phone call + 20% win-back offer and a 2-question 'why did you stop?' survey.,90-day reactivation rate and revenue recovered
+Hibernating,1055,2.0,188.0,2.4,0.933,One low-cost seasonal catalogue email (no discount) and exclude from paid retargeting.,Reactivation rate per £ of marketing cost
+Lost,314,0.3,139.0,0.5,1.0,"Single 'last chance' 25% offer, then move to a low-frequency list and reallocate the budget.",Final-offer response rate; marketing cost saved
