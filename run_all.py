@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import logging
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -21,7 +20,11 @@ sys.path.insert(0, str(ROOT))
 
 from src import config, pipeline  # noqa: E402  (after sys.path tweak)
 
-KERNEL_NAME = "cohortiq"
+# The standard "python3" kernel spec launches `python -m ipykernel_launcher`, and
+# jupyter_client replaces a bare "python" with sys.executable — so notebooks run
+# with exactly the interpreter (and venv) that runs this script. No custom kernel
+# registration needed.
+KERNEL_NAME = "python3"
 NOTEBOOKS = [
     "01_data_cleaning_eda.ipynb",
     "02_rfm_segmentation.ipynb",
@@ -31,26 +34,11 @@ NOTEBOOKS = [
 ]
 
 
-def ensure_kernel() -> None:
-    """Register this interpreter as a Jupyter kernel *inside the venv*.
-
-    Using ``--sys-prefix`` keeps it out of the user's global Jupyter config, and
-    guarantees notebooks run with the same Python/packages as this script
-    (a global ``python3`` kernel might point to a different interpreter).
-    """
-    subprocess.run(
-        [sys.executable, "-m", "ipykernel", "install", "--sys-prefix", "--name", KERNEL_NAME,
-         "--display-name", "Python (CohortIQ)"],
-        check=True, capture_output=True,
-    )
-
-
 def execute_notebooks() -> None:
     """Execute every notebook in place (outputs saved inside the .ipynb)."""
     import nbformat
     from nbconvert.preprocessors import ExecutePreprocessor
 
-    ensure_kernel()
     for nb_name in NOTEBOOKS:
         path = config.NOTEBOOKS_DIR / nb_name
         t0 = time.time()
