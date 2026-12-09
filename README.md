@@ -1,6 +1,6 @@
 # CohortIQ
 
-**Live demo:** [<VERCEL_URL_PLACEHOLDER>](https://cohort-iq-sigma.vercel.app/)
+**Live demo:** [CohortIQ Deployment(https://cohort-iq-sigma.vercel.app/)
 
 **Customer segmentation & 12-month CLV prediction with RFM, K-Means and BG/NBD on UCI Online Retail II.**
 
